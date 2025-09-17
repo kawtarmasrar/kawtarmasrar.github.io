@@ -1,0 +1,792 @@
+/* style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Styles généraux */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+   background-image: linear-gradient(to right, #1a202c, #A55A46);
+  color: #333; /* text-gray-800 */
+  line-height: 1.6; /* Améliore la lisibilité */
+}
+
+.app-
+
+
+{
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+}
+
+/* Header */
+.header {
+  background-image: linear-gradient(to right, #1a202c, #A55A46);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .header-container {
+    flex-direction: row;
+  }
+}
+.contact-link {
+  color: #A55A46;
+  text-decoration: underline;
+}
+.header-logo-group {
+  display: flex;
+  align-items: center;
+  margin-right: 0.75rem;
+  margin-left: 0.75rem;
+}
+
+/* Ancienne classe pour l'icône, maintenant remplacée par le logo */
+/*
+.header-logo-icon {
+  font-size: 1.875rem;
+  font-weight: bold;
+}
+*/
+
+/* Nouvelle classe pour le logo image */
+.header-logo-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* Rend le logo circulaire */
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Ajoute une ombre élégante */
+  margin-right: 0.75rem;
+}
+
+
+.header-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+ 
+
+
+}
+
+.header-slogan {
+  font-size: 1.125rem;
+  margin-top: 0.5rem;
+  color:black;
+}
+
+@media (min-width: 768px) {
+  .header-slogan {
+    margin-top: 0;
+  }
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #A55A46;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.nav-link {
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition-property: background-color;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0.25rem;
+}
+
+.nav-link:hover {
+  background-color: black;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  background-image: url('https://placehold.co/1920x800/1a202c/e2e8f0?text=BOJALEC+SARL+-+Expertise+Electrique');
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: black;
+  opacity: 0.6;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+.hero-title-highlight {
+  color:#A55A46;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+@media (min-width: 768px) {
+  .hero-subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+.hero-button {
+  display: inline-block;
+  background-color:#A55A46;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: scale(1);
+  transition-property: transform, background-color;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+  text-decoration: none;
+}
+
+.hero-button:hover {
+  background-color:#A55A46 ;
+  transform: scale(1.05);
+}
+
+/* Section commune */
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  text-align: center;
+  color: #1a202c;
+  margin-bottom: 3rem;
+}
+
+/* About Section */
+.about-section {
+  background-color: white;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .about-content {
+    flex-direction: row;
+  }
+}
+
+.about-image-wrapper {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .about-image-wrapper {
+    width: 50%;
+  }
+}
+
+.about-image {
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+
+.about-text {
+  width: 100%;
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+@media (min-width: 768px) {
+  .about-text {
+    width: 50%;
+  }
+}
+
+.about-paragraph {
+  margin-bottom: 1rem;
+}
+
+.about-highlight {
+  color:#A55A46;
+}
+
+.about-slogan {
+  font-weight: 600;
+  color: #A55A46;
+}
+
+/* Services Section */
+.services-section {
+  background-color: #f7fafc;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+/* style.css - BOJALEC SARL */
+
+/* Import police */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --primary: #A55A46;
+  --dark: #1a202c;
+  --muted: #f7fafc;
+  --text: #333;
+}
+
+body{
+  font-family: 'Inter', sans-serif;
+  margin:0;
+  background-color: #f4f4f4;
+  color: var(--text);
+  line-height:1.6;
+}
+
+/* =========================
+   Services (cartes larges)
+   ========================= */
+.services-grid{
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.service-card{
+  background:#fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+  text-align:center;
+  min-height: 220px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(15,23,42,0.10);
+}
+
+.service-icon{ font-size:3rem; margin-bottom:1rem; }
+.service-title{ font-size:1.25rem; font-weight:600; color: var(--dark); margin-bottom:0.5rem; }
+.service-description{ color:#555; }
+
+/* =========================
+   Bloc devis (large sur PC)
+   ========================= */
+#devis-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+}
+
+/* Résultats devis */
+#quote-results{
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid rgba(37,99,235,0.4);
+  background: #f0f7ff;
+  color: #0b5bd7;
+  border-radius: 8px;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (min-width: 1200px){
+  .services-grid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px){
+  .services-grid{ grid-template-columns: 1fr; gap:1rem; }
+  #devis-card{ width: 94%; padding: 1rem; }
+}
+
+@media (min-width: 768px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.service-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: scale(1);
+  transition-property: transform;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+  border-bottom: 4px solid black;
+}
+
+.service-card:hover {
+  transform: scale(1.05);
+}
+
+.service-icon {
+  font-size: 3.125rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+.service-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color:#A55A46;
+  margin-bottom: 0.75rem;
+}
+
+.service-description {
+  color: #4a5568;
+}
+
+/* Projects Section */
+.projects-section {
+  background-color: white;
+}
+
+.project-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transform: scale(1);
+  transition-property: transform;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+.project-card:hover {
+  transform: scale(1.05);
+}
+
+.project-image {
+  width: 100%;
+  height: 224px;
+  object-fit: cover;
+}
+
+.project-content {
+  padding: 1.5rem;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c5282;
+  margin-bottom: 0.5rem;
+}
+
+.project-description {
+  color: #4a5568;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.project-tag {
+  display: inline-block;
+  background-color: #bfdbfe;
+  color: #2b6cb0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-radius: 9999px;
+}
+
+/* Contact Section */
+.contact-section {
+  background-color: #f7fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* ✅ Responsive */
+  margin: 20px auto;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    flex-direction: row;
+  }
+}
+
+.contact-info-card, .contact-form-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .contact-info-card, .contact-form-card {
+    width: 50%;
+  }
+}
+
+.contact-card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color:#A55A46;
+  margin-bottom: 1.5rem;
+   margin: 12px 0;
+  font-size: 16px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+.contact-info-icon {
+  color: #2563eb;
+  font-size: 1.875rem;
+  margin-right: 0.75rem;
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.contact-social-links {
+  display: flex;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  gap: 1.5rem;
+}
+
+.social-link {
+  color: #2563eb;
+  text-decoration: none;
+  transition-property: color;
+  transition-duration: 300ms;
+  font-size: 2.5rem;
+}
+
+.social-link:hover {
+  color: #1d4ed8;
+}
+
+.contact-form-group {
+  margin-bottom: 1rem;
+}
+
+.contact-form-label {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.contact-form-input, .contact-form-textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.5rem;
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  box-sizing: border-box;
+}
+
+.contact-form-input:focus, .contact-form-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+.contact-form-textarea {
+  resize: vertical;
+}
+
+.contact-submit-button {
+  width: 100%;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: scale(1);
+  transition-property: transform, background-color;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+  cursor: pointer;
+  border: none;
+}
+
+.contact-submit-button:hover {
+  background-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.map-container {
+  margin-top: 2.5rem;
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  text-align: center;
+}
+
+.map-iframe-wrapper {
+  width: 100%;
+  height: 320px;
+  background-color: #e2e8f0;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Footer */
+.footer {
+  background-color: #1a202c;
+  color: white;
+  padding: 1.5rem 0;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.footer-text {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+footer {
+ background-image: linear-gradient(to right, #1a202c, #A55A46);
+
+  color: #ecf0f1;
+  padding: 40px 0 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  padding: 20px;
+  
+  color: #fff;
+}
+
+.footer-grid {
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+  flex-direction: column; /* Par défaut en colonne sur mobile */
+  align-items: center;
+  text-align: center;
+}
+
+.footer-company h3,
+.footer-contact h3,
+.footer-social h3 {
+  color:#A55A46;
+  
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+
+}
+
+.footer-company p {
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.footer-contact i {
+  margin-right: 10px;
+  color: #3498db;
+  width: 20px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  display: inline-block;
+  color: #ecf0f1;
+  background-color: #34495e;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40px;
+  transition: background-color 0.3s;
+}
+
+.social-icons a:hover {
+  background-color: red;
+}
+
+.footer-bottom {
+  border-top: 1px solid #34495e;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-contact p {
+    justify-content: center;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+}  

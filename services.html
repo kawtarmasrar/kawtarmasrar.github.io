@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Services - BOJALEC SARL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://via.placeholder.com/32x32?text=BOJ" type="image/x-icon">
+    
+    <!-- jsPDF pour PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        /* Styles calculateur et services */
+        .calculator-section {background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 4rem 0;}
+        .calculator-container {max-width: 1200px; margin: 0 auto; padding: 0 20px;}
+        .calculator-card {background: white; border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); padding: 2rem; margin: 2rem 0;}
+        .form-group {margin-bottom: 1.5rem;}
+        .form-label {display: block; margin-bottom: 0.5rem; font-weight: 600; color: #374151;}
+        .form-input, .form-select {width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s;}
+        .form-input:focus, .form-select:focus {outline: none; border-color: #A55A46;}
+        .services-grid-form {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;}
+        .checkbox-item {display: flex; align-items: center; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px; transition: all 0.3s;}
+        .checkbox-item:hover {border-color: #A55A46; background-color: #fef7f0;}
+        .checkbox-item input[type="checkbox"] {margin-right: 0.75rem; transform: scale(1.2);}
+        .btn-calculate {width: 100%; background: linear-gradient(135deg, #A55A46 0%, #8b4a37 100%); color: white; padding: 1rem 2rem; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-top: 1rem;}
+        .btn-calculate:hover {transform: translateY(-2px); box-shadow: 0 8px 20px rgba(165,90,70,0.3);}
+        .btn-copy {background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;}
+        .btn-copy:hover {transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,185,129,0.3);}
+        .results-card {background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-left: 4px solid #3b82f6; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;}
+        .results-title {font-size: 1.5rem; font-weight: 700; color: #1e40af; margin-bottom: 1rem;}
+        .price-display {font-size: 2rem; font-weight: 800; color: #A55A46; margin: 1rem 0;}
+        .error-message {color: #dc2626; background-color: #fef2f2; border: 1px solid #fecaca; padding: 0.75rem; border-radius: 6px; margin-top: 1rem;}
+        .success-message {color: #059669; background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.75rem; border-radius: 6px; margin-top: 1rem;}
+        .hidden {display: none;}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-logo-group">
+                <h1 class="header-title"><span style="color:#A55A46;"> BOJALEC</span> </h1> &nbsp;&nbsp;&nbsp;<h2><span style="color:#A55A46;">S.A.R.L</span></h2>
+            </div>
+            <p class="header-slogan">Solutions Intégrées en Électricité et Systèmes Techniques</p>
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="nav-link">Accueil</a>
+            <a href="about.html" class="nav-link">À Propos</a>
+            <a href="services.html" class="nav-link">Nos Services</a>
+            <a href="projects.html" class="nav-link">Nos Projets</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Section Services -->
+    <section id="services" class="section-padding services-section">
+        <div class="container">
+            <h2 class="section-title">Nos Services Experts</h2>
+            <div class="services-grid">
+                <!-- Services (exemples, tu peux ajouter d'autres) -->
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3 class="service-title">Installations Électriques Générales</h3>
+                    <p class="service-description">Conception, installation et maintenance de systèmes électriques pour bâtiments résidentiels, commerciaux et industriels.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3 class="service-title">Réseaux Informatiques & Télécoms</h3>
+                    <p class="service-description">Déploiement de réseaux câblés (fibre optique, cuivre) et sans fil robustes et performants.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎥</div>
+                    <h3 class="service-title">Systèmes de Surveillance Vidéo (CCTV)</h3>
+                    <p class="service-description">Installation de caméras de surveillance avancées pour une sécurité optimale de vos locaux.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Calculateur -->
+    <section class="calculator-section">
+        <div class="calculator-container">
+            <h2 class="section-title">Calculateur de Devis Gratuit</h2>
+            <p class="text-center text-gray-600 mb-8">Obtenez une estimation rapide et personnalisée de votre projet</p>
+            <div class="calculator-card">
+                <div class="form-group">
+                    <label for="projectType" class="form-label">Type de projet</label>
+                    <select id="projectType" class="form-select" onchange="hideResults()">
+                        <option value="residential">🏠 Résidentiel</option>
+                        <option value="commercial">🏢 Commercial</option>
+                        <option value="industrial">🏭 Industriel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="surface" class="form-label">Surface du projet (m²)</label>
+                    <input type="number" id="surface" class="form-input" placeholder="Ex: 150" oninput="hideResults()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Services souhaités</label>
+                    <div class="services-grid-form">
+                        <div class="checkbox-item"><input type="checkbox" name="services" value="electrical" id="electrical" onchange="hideResults()"><label for="electrical">💡 Installations électriques</label></div>
+                        <div class="checkbox-item"><input type="checkbox" name="services" value="network" id="network" onchange="hideResults()"><label for="network">🌐 Réseaux informatiques</label></div>
+                        <div class="checkbox-item"><input type="checkbox" name="services" value="cctv" id="cctv" onchange="hideResults()"><label for="cctv">🎥 Surveillance vidéo (CCTV)</label></div>
+                        <div class="checkbox-item"><input type="checkbox" name="services" value="security" id="security" onchange="hideResults()"><label for="security">🚨 Sécurité & Alarmes</label></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="complexity" class="form-label">Niveau de complexité</label>
+                    <select id="complexity" class="form-select" onchange="hideResults()">
+                        <option value="simple">🟢 Simple</option>
+                        <option value="medium">🟡 Moyen</option>
+                        <option value="complex">🔴 Complexe</option>
+                    </select>
+                </div>
+
+                <div id="error-message" class="error-message hidden"></div>
+                <div id="success-message" class="success-message hidden"></div>
+
+                <button onclick="calculateQuote()" class="btn-calculate">Calculer mon Devis</button>
+
+                <!-- Résultats -->
+                <div id="quote-results" class="results-card hidden">
+                    <div class="results-title">Votre Devis Estimatif</div>
+                    <div id="totalPrice" class="price-display"></div>
+                    <div id="priceDetails" class="text-sm text-gray-700"></div>
+                    <div class="mt-4">
+                        <button onclick="generateAndCopyQuote()" class="btn-copy"><i class="fas fa-copy mr-2"></i>Copier le Devis</button>
+                        <button onclick="downloadQuote()" class="btn-copy mt-2"><i class="fas fa-download mr-2"></i>Télécharger le Devis TXT</button>
+                        <button onclick="downloadQuotePDF()" class="btn-copy mt-2"><i class="fas fa-file-pdf mr-2"></i>Télécharger le Devis PDF</button>
+                        <p class="text-xs text-gray-500 mt-2">💡 Ce devis est une estimation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-wrapper">
+            <div class="footer-grid">
+                <div class="footer-company">
+                    <h3>BOJALEC SARL</h3>
+                    <p>Votre partenaire de confiance pour toutes vos solutions électriques et techniques.</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> RES CHABAB ZONE A1 N 15 AIN SEBAA CASABLANCA - Maroc</p>
+                    <p><i class="fas fa-phone"></i> 05 22 45 28 03 / 06 61 68 28 87 / 06 63 01 79 02</p>
+                    <p><i class="fas fa-envelope"></i> bojalec.sarl@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Calculateur -->
+    <script>
+        const basePrices = {
+            'residential': { 'electrical': 250, 'network': 45, 'cctv': 75, 'security': 100 },
+            'commercial': { 'electrical': 380, 'network': 70, 'cctv': 130, 'security': 180 },
+            'industrial': { 'electrical': 520, 'network': 100, 'cctv': 220, 'security': 280 }
+        };
+        const complexityCoefficients = { 'simple':1.0, 'medium':1.25, 'complex':1.6 };
+        const serviceNames = { 'electrical':'Installations électriques','network':'Réseaux informatiques','cctv':'Surveillance vidéo (CCTV)','security':'Sécurité & Alarmes' };
+
+        function formatPrice(price){ return new Intl.NumberFormat('fr-MA',{style:'currency',currency:'MAD',minimumFractionDigits:0,maximumFractionDigits:0}).format(price);}
+        function hideResults(){ document.getElementById('quote-results').classList.add('hidden'); document.getElementById('error-message').classList.add('hidden'); document.getElementById('success-message').classList.add('hidden'); }
+        function showError(msg){ const e=document.getElementById('error-message'); e.textContent=msg; e.classList.remove('hidden'); }
+
+        function calculateQuote(){
+            const projectType=document.getElementById('projectType').value;
+            const surface=parseFloat(document.getElementById('surface').value);
+            const complexity=document.getElementById('complexity').value;
+            const selectedServices=Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb=>cb.value);
+            hideResults();
+            if(isNaN(surface)||surface<=0){showError("⚠️ Veuillez entrer une surface valide."); return;}
+            if(selectedServices.length===0){showError("⚠️ Veuillez sélectionner au moins un service."); return;}
+            const coeff=complexityCoefficients[complexity];
+            let total=0; let detailsHtml='<div class="mb-3"><strong>📊 Détail des coûts :</strong></div><div class="space-y-1">';
+            selectedServices.forEach(s=>{const c=basePrices[projectType][s]*surface; total+=c; detailsHtml+=`<div class="flex justify-between"><span>• ${serviceNames[s]}:</span><span class="font-medium">${formatPrice(c)}</span></div>`;});
+            const finalPrice=total*coeff;
+            detailsHtml+=`</div><div class="border-t pt-3 mt-3"><div class="flex justify-between"><span>Sous-total:</span><span class="font-medium">${formatPrice(total)}</span></div><div class="flex justify-between"><span>Complexité (${complexity}):</span><span class="font-medium">× ${coeff}</span></div></div>`;
+            document.getElementById('totalPrice').textContent=formatPrice(finalPrice);
+            document.getElementById('priceDetails').innerHTML=detailsHtml;
+            document.getElementById('quote-results').classList.remove('hidden');
+            document.getElementById('quote-results').scrollIntoView({behavior:'smooth',block:'center'});
+        }
+
+        function generateAndCopyQuote(){
+            const projectType=document.getElementById('projectType').value;
+            const surface=parseFloat(document.getElementById('surface').value);
+            const complexity=document.getElementById('complexity').value;
+            const selectedServices=Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb=>cb.value);
+            const coeff=complexityCoefficients[complexity];
+            let total=0, servicesList='';
+            selectedServices.forEach(s=>{const c=basePrices[projectType][s]*surface; total+=c; servicesList+=`\n• ${serviceNames[s]}: ${formatPrice(c)}`;});
+            const finalPrice=total*coeff;
+            const projectText={'residential':'Résidentiel','commercial':'Commercial','industrial':'Industriel'}[projectType];
+            const complexityText={'simple':'Simple','medium':'Moyen','complex':'Complexe'}[complexity];
+            const quoteText=`═════════════════════════════════════════
+DEVIS ESTIMATIF - BOJALEC SARL
+═════════════════════════════════════════
+📋 INFORMATIONS DU PROJET
+• Type: ${projectText}
+• Surface: ${surface} m²
+• Complexité: ${complexityText} (×${coeff})
+🛠️ SERVICES INCLUS:${servicesList}
+💰 ESTIMATION FINANCIÈRE
+• Sous-total: ${formatPrice(total)}
+• Coefficient complexité: ×${coeff}
+• TOTAL ESTIMÉ: ${formatPrice(finalPrice)}
+📞 CONTACT BOJALEC SARL
+• Tél: 05 22 45 28 03 / 06 61 68 28 87
+• Email: bojalec.sarl@gmail.com
+• Adresse: RES CHABAB ZONE A1 N 15 AIN SEBAA CASABLANCA
+Date: ${new Date().toLocaleDateString('fr-FR')}
+═════════════════════════════════════════`;
+            navigator.clipboard.writeText(quoteText).then(()=>{
+                const s=document.getElementById('success-message');
+                s.innerHTML='<i class="fas fa-check-circle mr-2"></i>✅ Devis copié avec succès !';
+                s.classList.remove('hidden'); setTimeout(()=>{s.classList.add('hidden');},5000);
+            });
+        }
+
+        function downloadQuote(){
+            const projectType=document.getElementById('projectType').value;
+            const surface=parseFloat(document.getElementById('surface').value);
+            const complexity=document.getElementById('complexity').value;
+            const selectedServices=Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb=>cb.value);
+            if(isNaN(surface)||selectedServices.length===0){alert("⚠️ Remplir le formulaire correctement."); return;}
+            const coeff=complexityCoefficients[complexity];
+            let total=0, servicesList='';
+            selectedServices.forEach(s=>{const c=basePrices[projectType][s]*surface; total+=c; servicesList+=`\n• ${serviceNames[s]}: ${formatPrice(c)}`;});
+            const finalPrice=total*coeff;
+            const projectText={'residential':'Résidentiel','commercial':'Commercial','industrial':'Industriel'}[projectType];
+            const complexityText={'simple':'Simple','medium':'Moyen','complex':'Complexe'}[complexity];
+            const quoteText=`DEVIS ESTIMATIF - BOJALEC SARL
+=========================
+PROJET:
+Type: ${projectText}
+Surface: ${surface} m²
+Complexité: ${complexityText} (×${coeff})
+
+SERVICES INCLUS:${servicesList}
+
+ESTIMATION FINANCIÈRE:
+Sous-total: ${formatPrice(total)}
+Coefficient complexité: ×${coeff}
+TOTAL ESTIMÉ: ${formatPrice(finalPrice)}
+
+CONTACT BOJALEC SARL
+Tél: 05 22 45 28 03 / 06 61 68 28 87
+Email: bojalec.sarl@gmail.com
+Adresse: RES CHABAB ZONE A1 N 15 AIN SEBAA CASABLANCA
+Date: ${new Date().toLocaleDateString('fr-FR')}`;
+
+            const blob=new Blob([quoteText],{type:'text/plain'});
+            const link=document.createElement('a'); link.href=URL.createObjectURL(blob);
+            link.download=`Devis_BOJALEC_${new Date().toLocaleDateString('fr-FR')}.txt`;
+            link.click();
+        }
+
+        async function downloadQuotePDF(){
+            const { jsPDF } = window.jspdf;
+            const projectType=document.getElementById('projectType').value;
+            const surface=parseFloat(document.getElementById('surface').value);
+            const complexity=document.getElementById('complexity').value;
+            const selectedServices=Array.from(document.querySelectorAll('input[name="services"]:checked')).map(cb=>cb.value);
+            if(isNaN(surface)||selectedServices.length===0){alert("⚠️ Remplir le formulaire correctement."); return;}
+            const coeff=complexityCoefficients[complexity];
+            let total=0, servicesList='';
+            selectedServices.forEach(s=>{const c=basePrices[projectType][s]*surface; total+=c; servicesList+=`\n• ${serviceNames[s]}: ${formatPrice(c)}`;});
+            const finalPrice=total*coeff;
+            const projectText={'residential':'Résidentiel','commercial':'Commercial','industrial':'Industriel'}[projectType];
+            const complexityText={'simple':'Simple','medium':'Moyen','complex':'Complexe'}[complexity];
+            const doc=new jsPDF();
+            // Logo (placeholder, à remplacer par ton vrai logo)
+            const logoUrl="https://via.placeholder.com/150x50?text=BOJ";
+            const img=new Image(); img.src=logoUrl;
+            img.onload=function(){
+                doc.addImage(img,'PNG',15,10,50,20);
+                doc.setFontSize(18); doc.setTextColor(165,90,70);
+                doc.text("DEVIS ESTIMATIF - BOJALEC SARL",105,40,{align:"center"});
+                doc.setFontSize(12); doc.setTextColor(0,0,0);
+                doc.text("📋 INFORMATIONS DU PROJET",15,55);
+                doc.text(`Type: ${projectText}`,20,62);
+                doc.text(`Surface: ${surface} m²`,20,69);
+                doc.text(`Complexité: ${complexityText} (×${coeff})`,20,76);
+                doc.text("🛠️ SERVICES INCLUS:",15,90);
+                let y=97;
+                selectedServices.forEach(s=>{doc.text(`• ${serviceNames[s]}: ${formatPrice(basePrices[projectType][s]*surface)}`,20,y); y+=7;});
+                doc.text("💰 ESTIMATION FINANCIÈRE",15,y+5);
+                y+=12;
+                doc.text(`Sous-total: ${formatPrice(total)}`,20,y); y+=7;
+                doc.text(`Coefficient complexité: ×${coeff}`,20,y); y+=10;
+                doc.setFontSize(14); doc.setTextColor(165,90,70);
+                doc.text(`TOTAL ESTIMÉ: ${formatPrice(finalPrice)}`,20,y);
+                doc.setFontSize(10); doc.setTextColor(0,0,0);
+                y+=15;
+                doc.text("📞 CONTACT BOJALEC SARL",15,y); y+=7;
+                doc.text("Tél: 05 22 45 28 03 / 06 61 68 28 87",20,y); y+=7;
+                doc.text("Email: bojalec.sarl@gmail.com",20,y); y+=7;
+                doc.text("Adresse: RES CHABAB ZONE A1 N 15 AIN SEBAA CASABLANCA",20,y); y+=7;
+                doc.text(`Date: ${new Date().toLocaleDateString('fr-FR')}`,15,y+10);
+                doc.save(`Devis_BOJALEC_${new Date().toLocaleDateString('fr-FR')}.pdf`);
+            };
+        }
+    </script>
+</body>
+</html>
